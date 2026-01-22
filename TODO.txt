@@ -1,0 +1,5 @@
+Work items:
+1) Constrain dial to upper semicircle [in progress]
+2) Implement sun semicircle path
+3) Rotate plant to sun with stage reaction
+4) z-index and input polish

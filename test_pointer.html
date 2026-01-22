@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { margin: 0; padding: 20px; background: #f0f0f0; }
+.dial {
+  position: relative;
+  width: 140px;
+  height: 70px;
+  border-radius: 140px 140px 0 0;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 12px 24px rgba(0, 70, 130, 0.15);
+  margin: 100px auto;
+}
+.dial-pointer {
+  position: absolute;
+  width: 4px;
+  height: 70px;
+  background: linear-gradient(#f8d34c, #f6b93b);
+  border-radius: 4px;
+  transform-origin: 50% 100%;
+  bottom: 0;
+  left: 50%;
+  margin-left: -2px;
+}
+</style>
+</head>
+<body>
+<h2>Test Pointer Rotation</h2>
+<div class="dial" id="testDial">
+  <div class="dial-pointer" id="testPointer" style="transform: rotate(0deg)"></div>
+</div>
+<p>Current angle: <span id="angle">0</span>°</p>
+
+<script>
+const dial = document.getElementById('testDial');
+const pointer = document.getElementById('testPointer');
+const angleSpan = document.getElementById('angle');
+
+dial.addEventListener('click', (e) => {
+  const rect = dial.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height;
+  
+  const dx = e.clientX - cx;
+  const dy = rect.top - e.clientY;
+  
+  let angle = Math.atan2(dy, dx) * 180 / Math.PI;
+  if (angle < 0) angle = 0;
+  if (angle > 180) angle = 180;
+  
+  pointer.style.transform = `rotate(${angle}deg)`;
+  angleSpan.textContent = angle.toFixed(1);
+  console.log('dx:', dx, 'dy:', dy, 'angle:', angle);
+});
+
+// Set initial angle to 0 (right)
+pointer.style.transform = 'rotate(0deg)';
+angleSpan.textContent = '0';
+</script>
+</body>
+</html>

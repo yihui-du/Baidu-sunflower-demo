@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>向日葵向光性演示</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/three@0.161.0/build/three.min.js"></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <div id="ui">
+      <div class="title">向日葵生长与向光性</div>
+      <div class="slider-row">
+        <div class="stage-slider-wrap">
+          <input type="range" id="stageSlider" min="0" max="3" step="1" value="0">
+          <div class="stage-marks" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="stage-label" id="stageLabel">种子</div>
+      </div>
+      <div class="stage-ticks" aria-hidden="true">
+        <span>种子</span>
+        <span>幼苗</span>
+        <span>成株</span>
+        <span>开花</span>
+      </div>
+      <div class="stage-desc" id="stageDesc">埋在土壤中，静静吸收水分。</div>
+      <button id="autoBtn" class="pill">自动播放：关</button>
+    </div>
+
+    <div id="sunDial" class="dial">
+      <div class="dial-center"></div>
+      <div class="dial-pointer" id="dialPointer"></div>
+      <div class="dial-hint">拖动调节太阳方向</div>
+    </div>
+  </div>
+</body>
+</html>
